@@ -20,6 +20,8 @@ Choose a case on the home page or search the directory. Keywords match names, do
 
 Casefiles and the source index are static HTML and can be read without JavaScript. The selected casefile links to other cases with a related evidentiary question. The Panama Papers case leads to the Offshore Records Atlas. The NATO case links to the Canadian federal access-request explorer.
 
+The homepage also links to CoolCode’s [NEXCOL breach field note](https://coolcode.ca/field-notes/canada-federal-cyberattack-nexcol/), where dated federal statements and user-notification guidance are maintained as the investigation develops.
+
 ## Expand or customize
 
 Edit `data/edition.json` to add a case, update an outcome or fix a citation. Give the case a stable lowercase slug, a question, region, source type, covered period and summary. Assign each source a short unique ID, original HTTPS URL, publisher and document date or an explicit date-availability note. Reference these IDs from every timeline event, finding, outcome and limit. Add related case slugs. Optional related-tool entries need a title, URL and reason to follow the link. Choose the home page example with the `featured` case slug, summary and action text. Update `reviewed` only after reviewing the evidence. Preserve stable casefile paths when revising titles or descriptions.

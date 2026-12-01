@@ -124,7 +124,8 @@ def root_body(cases, selection):
     <p>{escape(selection["summary"])}</p>
     <a class="button" href="records/{featured["slug"]}/">{escape(selection["action"])} <span aria-hidden="true">→</span></a></article></div>
     <section class="bar"><h2>Find a casefile</h2>{listing(cases, "records/")}</section>
-    <nav class="links" aria-label="Browse the edition"><a href="records/">Casefile directory</a><a href="records/sources/">Browse source documents</a></nav>'''
+    <nav class="links" aria-label="Browse the edition"><a href="records/">Casefile directory</a><a href="records/sources/">Browse source documents</a></nav>
+    <p>For a developing Canadian case, read the <a href="https://coolcode.ca/field-notes/canada-federal-cyberattack-nexcol/">NEXCOL breach timeline and federal notices</a>.</p>'''
 
 
 def build(root=ROOT):
