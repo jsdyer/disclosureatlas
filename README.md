@@ -5,7 +5,7 @@ Follow public disclosures through original documents, dated findings and officia
 [Open Disclosure Atlas](https://coolcode.ca/disclosureatlas/) · [Browse the casefiles](https://coolcode.ca/disclosureatlas/records/) · [Browse the original sources](https://coolcode.ca/disclosureatlas/records/sources/)
 
 <!-- coolcode:guide -->
-Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region.
+Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region. When a document or event matches, follow its link straight to the citation or timeline entry.
 <!-- /coolcode:guide -->
 
 ## Coverage and updates

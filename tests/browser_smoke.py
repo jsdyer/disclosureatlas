@@ -36,6 +36,11 @@ def main():
                 assert page.get_by_role("link", name="Follow the Arar inquiry").is_visible()
                 page.get_by_role("searchbox").fill("time served")
                 assert page.locator("[data-case]:visible").count() == 1
+                match = page.locator(".evidence a:visible").first
+                assert match.is_visible()
+                match.click()
+                assert page.locator(":target").is_visible()
+                page.go_back()
                 page.get_by_role("link", name="WikiLeaks and the Assange plea").click()
                 assert "62 months" in page.inner_text("main")
                 page.get_by_role("link", name="The Pentagon Papers", exact=True).click()

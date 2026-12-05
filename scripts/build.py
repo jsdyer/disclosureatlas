@@ -84,12 +84,18 @@ def listing(cases, prefix):
     cards = []
     for c in cases:
         text = " ".join([c["title"], c["question"], c["kind"], c["region"], c["period"], c["summary"],
-                         *(s["publisher"] + " " + s["title"] for s in c["sources"]),
-                         *(e["text"] for e in c["timeline"]), *(c[key]["text"] for key, _ in INFORMATION)])
+                         *(s["publisher"] + " " + s["date"] + " " + s["title"] for s in c["sources"]),
+                         *(e["title"] + " " + e["date"] + " " + e["text"] for e in c["timeline"]), *(c[key]["text"] for key, _ in INFORMATION)])
+        url = prefix + c["slug"] + "/"
+        evidence = [(s["title"] + " · " + s["publisher"] + " · " + s["date"], "#src-" + s["id"], "") for s in c["sources"]]
+        evidence.extend((e["title"] + " · " + e["date"], f"#event-{i}", e["text"]) for i, e in enumerate(c["timeline"], 1))
+        links = "".join(f'<a hidden data-evidence="{escape(detail)}" href="{url}{escape(target)}">{escape(label)}</a>' for label, target, detail in evidence)
         cards.append(f'''<article class="card" data-case data-search="{escape(text)}"
         data-kind="{escape(c["kind"])}" data-region="{escape(c["region"])}">
-        <p class="meta">{escape(c["region"])} · {escape(c["period"])}</p>
-        <h3>{anchor(prefix + c["slug"] + "/", c["title"])}</h3><p>{escape(c["question"])}</p></article>''')
+        <p class="tab">{escape(c["kind"])}</p><p class="meta">{escape(c["region"])} · {escape(c["period"])}</p>
+        <h3>{anchor(prefix + c["slug"] + "/", c["title"])}</h3><p>{escape(c["question"])}</p>
+        <div class="evidence" hidden><strong>In this file</strong>{links}</div>
+        <nav class="counts" aria-label="{escape(c["title"])}"><a href="{url}#timeline">Events ({len(c["timeline"])})</a><a href="{url}#sources">Sources ({len(c["sources"])})</a></nav></article>''')
     return controls(cases) + f'<p class="status" role="status" data-status>{len(cases)} casefiles</p><div class="cards">' + ''.join(cards) + '</div>'
 
 
@@ -100,8 +106,8 @@ def source_group(case):
 
 
 def case_body(c, by_id):
-    events = "".join(f'<li><span class="meta">{escape(e["date"])}</span><h3>{escape(e["title"])}</h3>'
-                     f'<p>{escape(e["text"])}</p>{citation(c, e["source"])}</li>' for e in c["timeline"])
+    events = "".join(f'<li id="event-{i}"><span class="meta">{escape(e["date"])}</span><h3>{escape(e["title"])}</h3>'
+                     f'<p>{escape(e["text"])}</p>{citation(c, e["source"])}</li>' for i, e in enumerate(c["timeline"], 1))
     answer = "".join(f'<section class="answer"><h2>{heading}</h2><p>{escape(c[key]["text"])}</p>'
                      f'{citation(c, c[key]["source"])}</section>' for key, heading in INFORMATION)
     related = "".join(f'<li>{anchor("../" + slug + "/", by_id[slug]["title"])}</li>' for slug in c["related"])
@@ -118,7 +124,7 @@ def case_body(c, by_id):
 
 def root_body(cases, selection):
     featured = next(c for c in cases if c["slug"] == selection["case"])
-    return f'''<div class="hero"><div><h1>What happened after the disclosure?</h1>
+    return f'''<div class="hero"><div><p class="eyebrow">Disclosure Atlas · Public records</p><h1>What happened after the disclosure?</h1>
     <p class="lede">Follow a case from the first public record to the court decision, apology or archive that came next.</p></div>
     <article class="feature"><p class="eyebrow">Featured case · {escape(featured["region"])}</p><h2>{escape(featured["title"])}</h2>
     <p>{escape(selection["summary"])}</p>
@@ -174,7 +180,7 @@ def build(root=ROOT):
              '<p class="section" id="dataset"><a href="../../data/edition.json" download>Download the casefiles and citations as JSON</a></p>')
         for c in cases:
             page(f'records/{c["slug"]}/', c["title"], c["summary"], case_body(c, by_id), "Article", [s["url"] for s in c["sources"]])
-        for name in ("style.css","app.mjs","model.mjs"):
+        for name in ("file.svg","style.css","app.mjs","model.mjs"):
             shutil.copyfile(root / "web" / name, stage / name)
         (stage / "data").mkdir()
         shutil.copyfile(root / "data/edition.json", stage / "data/edition.json")

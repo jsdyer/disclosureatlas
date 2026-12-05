@@ -2,13 +2,15 @@
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}}</title><meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" type="image/svg+xml" href="{{PREFIX}}file.svg">
+<meta name="theme-color" content="#572039">
 <link rel="stylesheet" href="{{PREFIX}}style.css">
 <script type="module" src="{{PREFIX}}app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 {{META}}
 </head><body data-tool-id="disclosureatlas">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap top"><a class="brand" href="{{PREFIX}}"><span class="symbol" aria-hidden="true">§</span> Disclosure Atlas</a><nav aria-label="Main"><a href="{{PREFIX}}records/">Casefiles</a><a href="{{PREFIX}}records/sources/">Sources</a></nav></div></header>
+<header><div class="wrap top"><a class="brand" href="{{PREFIX}}"><img width="38" height="38" alt="" src="{{PREFIX}}file.svg"> Disclosure Atlas</a><nav aria-label="Main"><a href="{{PREFIX}}records/">Casefiles</a><a href="{{PREFIX}}records/sources/">Sources</a></nav></div></header>
 <main id="main" class="wrap">{{CONTENT}}</main>
 <footer><div class="wrap"><div><a class="footerbrand" href="{{PREFIX}}">Disclosure Atlas</a><p>Editorial review <time datetime="{{REVIEWED}}">{{DISPLAY_DATE}}</time></p></div><nav aria-label="Footer"><a href="https://coolcode.ca/">CoolCode</a><a href="{{PREFIX}}records/sources/">Source index</a><a href="{{SOURCE}}">Project source</a><a href="https://coolcode.ca/report/?tool=disclosureatlas" referrerpolicy="no-referrer">Report an issue</a></nav></div></footer>
 </body></html>
