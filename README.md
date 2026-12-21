@@ -18,6 +18,8 @@ Editors revise the collection when they verify a new source, correction or outco
 
 Choose a case on the home page or search the directory. Keywords match names, document titles, publishers, events and conclusions. The filters work together. Clear filters to restore the full list. A link copied after filtering restores the selection on another visit. Search terms stay in the browser's URL fragment. Following an external document opens its publisher's website.
 
+Choose **Documents** under **Search within** to browse individual citations or **Events** to search the dated timeline entries. The region and source type still refer to the parent case. In these two views each result matches all the words within one source or one event. Leave the search box empty to browse every entry in the chosen view. Press Enter in the search box to move to the count, then follow a match to its location in the casefile. The URL keeps the selected view with the other filters.
+
 Casefiles and the source index are static HTML and can be read without JavaScript. The selected casefile links to other cases with a related evidentiary question. The Panama Papers case leads to the Offshore Records Atlas. The NATO case links to the Canadian federal access-request explorer.
 
 The homepage also links to CoolCode’s [NEXCOL breach field note](https://coolcode.ca/field-notes/canada-federal-cyberattack-nexcol/), where dated federal statements and user-notification guidance are maintained as the investigation develops.

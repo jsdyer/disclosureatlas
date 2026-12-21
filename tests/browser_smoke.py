@@ -52,6 +52,18 @@ def main():
                 page.get_by_role("button",name="Clear filters").click()
                 total = page.locator("[data-case]").count()
                 assert page.locator("[data-case]:visible").count() == total
+                page.select_option('#scope', 'sources')
+                page.fill('#query', 'apology')
+                assert page.locator('.evidence a:visible').count() == 1
+                assert '#src-' in page.locator('.evidence a:visible').first.get_attribute('href')
+                page.reload()
+                page.wait_for_selector('.evidence a:visible')
+                assert page.input_value('#scope') == 'sources'
+                page.select_option('#scope', 'events')
+                page.fill('#query', 'Canada apologizes')
+                assert '#event-' in page.locator('.evidence a:visible').first.get_attribute('href')
+                page.click('button[type="reset"]')
+                assert page.input_value('#scope') == ''
                 page.goto(url)
                 page.screenshot(path=str(screenshots/'desktop.png'))
                 page.set_viewport_size({"width":390,"height":844})

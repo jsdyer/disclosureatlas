@@ -77,10 +77,12 @@ def controls(cases):
     <div class="field"><label for="query">Search casefiles</label><input id="query" name="query" type="search" placeholder="Try NATO or time served" autocomplete="off"></div>
     <div class="field"><label for="kind">Source type</label><select id="kind" name="kind"><option value="">All types</option>{options("kind")}</select></div>
     <div class="field"><label for="region">Region</label><select id="region" name="region"><option value="">All regions</option>{options("region")}</select></div>
+    <div class="field"><label for="scope">Search within</label><select id="scope" name="scope">
+      <option value="">Entire casefiles</option><option value="sources">Documents</option><option value="events">Events</option></select></div>
     <button type="reset" hidden>Clear filters</button></form>'''
 
 
-def listing(cases, prefix):
+def listing(cases, prefix, spotlight=""):
     cards = []
     for c in cases:
         text = " ".join([c["title"], c["question"], c["kind"], c["region"], c["period"], c["summary"],
@@ -96,7 +98,7 @@ def listing(cases, prefix):
         <h3>{anchor(prefix + c["slug"] + "/", c["title"])}</h3><p>{escape(c["question"])}</p>
         <div class="evidence" hidden><strong>In this file</strong>{links}</div>
         <nav class="counts" aria-label="{escape(c["title"])}"><a href="{url}#timeline">Events ({len(c["timeline"])})</a><a href="{url}#sources">Sources ({len(c["sources"])})</a></nav></article>''')
-    return controls(cases) + f'<p class="status" role="status" data-status>{len(cases)} casefiles</p><div class="cards">' + ''.join(cards) + '</div>'
+    return controls(cases) + spotlight + f'<p class="status" tabindex="-1" role="status" data-status>{len(cases)} casefiles</p><div class="cards">' + ''.join(cards) + '</div>'
 
 
 def source_group(case):
@@ -124,12 +126,15 @@ def case_body(c, by_id):
 
 def root_body(cases, selection):
     featured = next(c for c in cases if c["slug"] == selection["case"])
-    return f'''<div class="hero"><div><p class="eyebrow">Disclosure Atlas · Public records</p><h1>What happened after the disclosure?</h1>
-    <p class="lede">Follow a case from the first public record to the court decision, apology or archive that came next.</p></div>
-    <article class="feature"><p class="eyebrow">Featured case · {escape(featured["region"])}</p><h2>{escape(featured["title"])}</h2>
+    spotlight = f'''<article class="feature"><div><p class="eyebrow">Featured · {escape(featured["region"])}</p><h2>{escape(featured["title"])}</h2></div>
     <p>{escape(selection["summary"])}</p>
-    <a class="button" href="records/{featured["slug"]}/">{escape(selection["action"])} <span aria-hidden="true">→</span></a></article></div>
-    <section class="bar"><h2>Find a casefile</h2>{listing(cases, "records/")}</section>
+    <a class="button" href="records/{featured["slug"]}/">{escape(selection["action"])} <span aria-hidden="true">→</span></a></article>'''
+    return f'''<div class="hero"><div><p class="eyebrow">Public records · Casefiles</p><h1>What happened after the <em>disclosure?</em></h1>
+    <p class="lede">Trace a case from the original documents to the public response.</p>
+    <p class="terms" data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p></div>
+    <div class="illustration" aria-hidden="true"></div>
+    </div>
+    <section class="bar" aria-label="Find a casefile">{listing(cases, "records/", spotlight)}</section>
     <nav class="links" aria-label="Browse the edition"><a href="records/">Casefile directory</a><a href="records/sources/">Browse source documents</a></nav>
     <p>For a developing Canadian case, read the <a href="https://coolcode.ca/field-notes/canada-federal-cyberattack-nexcol/">NEXCOL breach timeline and federal notices</a>.</p>'''
 
@@ -180,7 +185,7 @@ def build(root=ROOT):
              '<p class="section" id="dataset"><a href="../../data/edition.json" download>Download the casefiles and citations as JSON</a></p>')
         for c in cases:
             page(f'records/{c["slug"]}/', c["title"], c["summary"], case_body(c, by_id), "Article", [s["url"] for s in c["sources"]])
-        for name in ("file.svg","style.css","app.mjs","model.mjs"):
+        for name in ("file.svg","dossier.svg","style.css","app.mjs","model.mjs"):
             shutil.copyfile(root / "web" / name, stage / name)
         (stage / "data").mkdir()
         shutil.copyfile(root / "data/edition.json", stage / "data/edition.json")
