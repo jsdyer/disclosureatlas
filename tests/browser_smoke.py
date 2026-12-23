@@ -87,6 +87,16 @@ def main():
                     box = link.bounding_box()
                     assert box["x"] >= 0 and box["x"] + box["width"] <= 320
                 wide_font.evaluate("style => style.remove()")
+                page.goto(url+"records/#q=Polymarket&within=events")
+                page.locator('.evidence a:visible', has_text='third station').click()
+                assert "Billy Bishop" in page.locator(':target').inner_text()
+                page.locator(':target .footref').click()
+                assert page.locator(':target a').get_attribute('href').startswith(
+                    'https://open.canada.ca/en/search/ati/reference/')
+                assert 'A-2026-00028' in page.locator(':target').inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert 'a=6158355&b=6158731' in page.get_by_role(
+                    'link', name='Compare Toronto City and Pearson').get_attribute('href')
                 assert not errors, errors
                 nojs = browser.new_context(java_script_enabled=False)
                 native = nojs.new_page()

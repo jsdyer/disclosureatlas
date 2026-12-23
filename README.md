@@ -1,18 +1,22 @@
 # Disclosure Atlas
 
-Follow public disclosures through original documents, dated findings and official outcomes. The first edition covers the Arar inquiry, Canadian NATO oral histories, the Brown & Williamson tobacco documents, the Panama Papers, the Pentagon Papers and the Assange plea.
+Follow public disclosures through original documents, dated findings and official outcomes. The Atlas covers Toronto’s weather station review, the Arar inquiry, Canadian NATO oral histories, the Brown & Williamson tobacco documents, the Panama Papers, the Pentagon Papers and the Assange plea.
 
 [Open Disclosure Atlas](https://coolcode.ca/disclosureatlas/) · [Browse the casefiles](https://coolcode.ca/disclosureatlas/records/) · [Browse the original sources](https://coolcode.ca/disclosureatlas/records/sources/)
 
 <!-- coolcode:guide -->
-Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region. When a document or event matches, follow its link straight to the citation or timeline entry.
+Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region. Search for Polymarket to compare what staff checked at three Toronto weather stations with what they proposed next.
 <!-- /coolcode:guide -->
 
 ## Coverage and updates
 
-The six starting cases illustrate how official inquiries, archival releases, investigative reporting, industry records and court proceedings enter the public record. Each timeline distinguishes event dates from publication and editorial review dates. Individual sources identify their authors or custodians. The Atlas links to source documents at their original hosts. Those hosts set their own access and reuse terms.
+The casefiles illustrate how official inquiries, archival releases, investigative reporting, industry records and court proceedings enter the public record. Each timeline distinguishes event dates from publication and editorial review dates. Individual sources identify their authors or custodians. The Atlas links to original sources or the official request form for a release. Those hosts set their own access and reuse terms.
 
 Editors revise the collection when they verify a new source, correction or outcome. The review date in the footer and edition records that editorial work. A new deployment alone does not move that date. The app does not monitor proceedings or check for new outcomes automatically.
+
+### Toronto weather station review
+
+[Read the April 2026 timeline](https://coolcode.ca/disclosureatlas/records/toronto-weather-stations/) or [request the 17-page ECCC release](https://open.canada.ca/en/search/ati/reference/eec8160aa14bd95b79d862bbbae62ae6). The [federal register](https://search.open.canada.ca/ati/record/ec,2026,8,A-2026-00028) supplies the completion month, page count and disposition for the same file. The Atlas publishes a summary only. Count pages in PDF order, as the email threads have their own numbering. Read page 14 alongside page 15 for the scope of the review and pages 7 and 13 for the proposed responses. The linked Weather Archive comparison uses daily highs at 6158355 and 6158731 for context. The disclosure contains no new temperature observations or corrections.
 
 ## Using the Atlas
 
@@ -26,7 +30,7 @@ The homepage also links to CoolCode’s [NEXCOL breach field note](https://coolc
 
 ## Expand or customize
 
-Edit `data/edition.json` to add a case, update an outcome or fix a citation. Give the case a stable lowercase slug, a question, region, source type, covered period and summary. Assign each source a short unique ID, original HTTPS URL, publisher and document date or an explicit date-availability note. Reference these IDs from every timeline event, finding, outcome and limit. Add related case slugs. Optional related-tool entries need a title, URL and reason to follow the link. Choose the home page example with the `featured` case slug, summary and action text. Update `reviewed` only after reviewing the evidence. Preserve stable casefile paths when revising titles or descriptions.
+Edit `data/edition.json` to add a case, update an outcome or fix a citation. Give the case a stable lowercase slug, a question, region, source type, covered period and summary. Assign each source a short unique ID, original HTTPS URL, publisher and document date or an explicit date-availability note. Reference these IDs from every timeline event, finding, outcome and limit. To cite specific PDF pages, set a positive integer `pageCount` on the source and add a `pages` array of one-based PDF page numbers on each applicable entry. The build checks the references against that source’s length. Add related case slugs. Optional related-tool entries need a title, URL and reason to follow the link. Choose the home page example with the `featured` case slug, summary and action text. Update `reviewed` only after reviewing the evidence. Preserve stable casefile paths when revising titles or descriptions.
 
 Build and test from the repository root using Python 3.12 and Node 24.
 

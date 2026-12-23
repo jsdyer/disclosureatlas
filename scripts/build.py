@@ -41,11 +41,19 @@ def validate(edition):
         for source in sources:
             if not https(source["url"]) or not all(source[key].strip() for key in ("title", "date", "publisher")):
                 raise ValueError("Incomplete source citation")
+            if "pageCount" in source and (type(source["pageCount"]) is not int or source["pageCount"] < 1):
+                raise ValueError("Invalid PDF page count")
+        page_counts = {s["id"]: s.get("pageCount", 0) for s in sources}
         if not case["timeline"] or not all(event["date"] and event["title"] for event in case["timeline"]):
             raise ValueError("The timeline needs dated events")
         for entry in [*case["timeline"], *(case[key] for key, _ in INFORMATION)]:
             if entry["source"] not in keys or not entry["text"].strip():
                 raise ValueError("Every statement needs a source from the casefile")
+            if "pages" in entry:
+                pages = entry["pages"]
+                if (not isinstance(pages, list) or not pages or
+                        any(type(n) is not int or not 1 <= n <= page_counts[entry["source"]] for n in pages)):
+                    raise ValueError("Citation outside the source PDF")
         if not case["related"] or any(key == case["slug"] or key not in ids for key in case["related"]):
             raise ValueError("Related casefile not found")
         link = case.get("connection")
@@ -57,9 +65,14 @@ def anchor(url, title):
     return f'<a href="{escape(url)}">{escape(title)}</a>'
 
 
-def citation(case, source_id):
+def citation(case, entry):
+    source_id = entry["source"]
     source = next(item for item in case["sources"] if item["id"] == source_id)
-    return f'<a class="footref" href="#src-{source_id}">{escape(source["title"])}</a>'
+    label = source["title"]
+    if pages := entry.get("pages"):
+        unit = "page" if len(pages) == 1 else "pages"
+        label += f' · PDF {unit} {", ".join(map(str, pages))}'
+    return f'<a class="footref" href="#src-{source_id}">{escape(label)}</a>'
 
 
 def docs(case):
@@ -109,9 +122,9 @@ def source_group(case):
 
 def case_body(c, by_id):
     events = "".join(f'<li id="event-{i}"><span class="meta">{escape(e["date"])}</span><h3>{escape(e["title"])}</h3>'
-                     f'<p>{escape(e["text"])}</p>{citation(c, e["source"])}</li>' for i, e in enumerate(c["timeline"], 1))
+                     f'<p>{escape(e["text"])}</p>{citation(c, e)}</li>' for i, e in enumerate(c["timeline"], 1))
     answer = "".join(f'<section class="answer"><h2>{heading}</h2><p>{escape(c[key]["text"])}</p>'
-                     f'{citation(c, c[key]["source"])}</section>' for key, heading in INFORMATION)
+                     f'{citation(c, c[key])}</section>' for key, heading in INFORMATION)
     related = "".join(f'<li>{anchor("../" + slug + "/", by_id[slug]["title"])}</li>' for slug in c["related"])
     link = c.get("connection")
     connection = f'<p class="explainer">{escape(link["text"])} {anchor(link["url"], link["title"])}</p>' if link else ''

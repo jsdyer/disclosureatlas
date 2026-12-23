@@ -9,7 +9,9 @@
     "press freedom",
     "access to information",
     "archives",
-    "public records"
+    "public records",
+    "weather stations",
+    "Polymarket"
   ],
   "icon": "files",
   "url": "/disclosureatlas/",
@@ -18,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Casefiles cite inquiry reports, archival originals, court decisions and published outcomes. Each edition displays its editorial review date."
+    "detail": "Casefiles cite access releases, inquiry reports, archives, court decisions and published outcomes. Each edition shows its editorial review date."
   },
   "result_directory": {
     "title": "Disclosure casefiles and source documents",

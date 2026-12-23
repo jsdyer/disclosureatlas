@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-11-27",
+  "reviewed": "2026-12-23",
   "title": "Disclosure Atlas casefiles",
   "featured": {
     "case": "arar-inquiry",
@@ -77,6 +77,119 @@
       "connection": null
     },
     {
+      "slug": "toronto-weather-stations",
+      "title": "Toronto’s weather station review",
+      "question": "What did a check of three Toronto weather stations find after a reporter asked about Polymarket?",
+      "region": "Canada",
+      "kind": "Access release",
+      "period": "April–August 2026",
+      "summary": "Could a weather bet have influenced a Toronto temperature reading? Environment and Climate Change Canada (ECCC) staff reported no quality-control incidents at Toronto City, Billy Bishop or Pearson from January through April 26, 2026.",
+      "sources": [
+        {
+          "id": "emails",
+          "title": "ECCC emails on Toronto weather stations",
+          "publisher": "Request a copy from Environment and Climate Change Canada · A-2026-00028 · 17 pages",
+          "date": "24–29 April 2026",
+          "url": "https://open.canada.ca/en/search/ati/reference/eec8160aa14bd95b79d862bbbae62ae6",
+          "pageCount": 17
+        },
+        {
+          "id": "register",
+          "title": "A-2026-00028 in the federal access register",
+          "publisher": "Environment and Climate Change Canada",
+          "date": "August 2026",
+          "url": "https://search.open.canada.ca/ati/record/ec,2026,8,A-2026-00028"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "24 April 2026",
+          "title": "A reporter asks about Toronto",
+          "text": "A Toronto Star reporter asked whether ECCC had seen unusual temperatures in Toronto or contacted police. The question cited reporting on suspected interference in France and bets on Polymarket.",
+          "source": "emails",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "date": "25 April 2026",
+          "title": "Two stations, two months",
+          "text": "An ECCC director asked for a quick review of temperature flags at Toronto City and Pearson over the previous two months. He questioned how easily staff could distinguish an instrument problem from human interference.",
+          "source": "emails",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "date": "26 April 2026",
+          "title": "The reply covers a third station",
+          "text": "Staff included Billy Bishop airport and went back to January. They reported no quality-control incidents at the three stations. The same email suggested comparing nearby observations and reviewing Polymarket activity.",
+          "source": "emails",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "date": "27 April 2026",
+          "title": "The Toronto response",
+          "text": "The proposed response to the Star described automatic checks in real time and daily manual reviews. It reported no temperature abnormalities in the three-station review beginning January 1.",
+          "source": "emails",
+          "pages": [
+            5,
+            7
+          ]
+        },
+        {
+          "date": "29 April 2026",
+          "title": "A separate question about Canada",
+          "text": "La Presse asked about safeguards across Canada. In wording approved internally, ECCC said it had no indication that tampering explained the anomalies detected to date.",
+          "source": "emails",
+          "pages": [
+            11,
+            13
+          ]
+        },
+        {
+          "date": "August 2026",
+          "title": "The correspondence enters the register",
+          "text": "ECCC listed a 17-page partial disclosure. The ECCC emails link below opens the copy request form. Count pages from the start of the PDF because each email chain restarts its numbering.",
+          "source": "register"
+        }
+      ],
+      "finding": {
+        "text": "The April 26 email covers nearly four months of results. The check it describes looked for abrupt changes or unchanging values over a much shorter window of up to three hours at one station.",
+        "source": "emails",
+        "pages": [
+          14
+        ]
+      },
+      "outcome": {
+        "text": "ECCC’s proposed answers to two newspapers described automated checks and daily manual reviews. The staff email went further, suggesting checks against station images, longer records and market activity.",
+        "source": "emails",
+        "pages": [
+          7,
+          13,
+          14
+        ]
+      },
+      "limits": {
+        "text": "These emails provide no evidence of tampering in Toronto. They do not show that staff examined bets or adopted the proposed checks. The file contains no station-by-station log from which to reproduce the review.",
+        "source": "emails",
+        "pages": [
+          14
+        ]
+      },
+      "related": [
+        "canada-nato-interviews"
+      ],
+      "connection": {
+        "title": "Compare Toronto City and Pearson in Weather Archive",
+        "url": "https://coolcode.ca/weatherarchive/?a=6158355&b=6158731&from=2026-04-01&through=2026-04-26&metric=MAX_TEMPERATURE#results",
+        "text": "For a separate comparison, explore daily highs at two of the stations from April 1 to 26. Daily readings cannot reproduce the short checks described in the emails."
+      }
+    },
+    {
       "slug": "canada-nato-interviews",
       "title": "Canada’s NATO oral histories",
       "question": "What does a declassified interview add to a signed treaty?",
@@ -148,7 +261,8 @@
       },
       "related": [
         "arar-inquiry",
-        "pentagon-papers"
+        "pentagon-papers",
+        "toronto-weather-stations"
       ],
       "connection": {
         "title": "Find federal access-request summaries",

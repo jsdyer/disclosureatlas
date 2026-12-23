@@ -86,6 +86,21 @@ class EditionTests(unittest.TestCase):
             self.assertTrue(source_urls <= set(pages[base+"records/sources/"].links))
         self.assertEqual(self.edition, json.loads((self.site / "data/edition.json").read_text()))
 
+    def test_pdf_citations_are_visible_and_bounded_by_their_own_source(self):
+        data = copy.deepcopy(self.edition)
+        case = next(c for c in data["cases"] if c["slug"] == "toronto-weather-stations")
+        html = (self.site / "records" / case["slug"] / "index.html").read_text()
+        self.assertIn('PDF pages 14, 15</a>', html)
+        self.assertIn('PDF page 14</a>', html)
+        self.assertIn('A-2026-00028', html)
+        for bad in ([], [0], [18], [True], "14"):
+            with self.subTest(pages=bad), self.assertRaisesRegex(ValueError, "source PDF"):
+                case["finding"]["pages"] = bad
+                validate(data)
+        case["finding"].update(pages=[1], source="register")
+        with self.assertRaisesRegex(ValueError, "source PDF"):
+            validate(data)
+
     def test_invalid_references_and_slug_are_rejected(self):
         for key, value in [("slug","../escape"), ("related",["missing"])]:
             data = copy.deepcopy(self.edition)
