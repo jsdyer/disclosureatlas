@@ -101,6 +101,22 @@ class EditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source PDF"):
             validate(data)
 
+    def test_comparisons_are_optional_and_cite_their_own_sources(self):
+        data = copy.deepcopy(self.edition)
+        case = next(c for c in data["cases"] if c["slug"] == "atip-retention")
+        html = (self.site / "records/atip-retention/index.html").read_text()
+        self.assertIn('href="#comparison"', html)
+        self.assertIn('PDF pages 1, 4</a>', html)
+        self.assertNotIn('id="comparison"', (self.site / "records/arar-inquiry/index.html").read_text())
+        self.assertNotIn("transfert-transfer.", json.dumps(data))
+        sides = case["comparison"]["sides"]
+        sides[1]["pages"] = [5]
+        with self.assertRaisesRegex(ValueError, "source PDF"):
+            validate(data)
+        sides.pop()
+        with self.assertRaisesRegex(ValueError, "two labelled sides"):
+            validate(data)
+
     def test_invalid_references_and_slug_are_rejected(self):
         for key, value in [("slug","../escape"), ("related",["missing"])]:
             data = copy.deepcopy(self.edition)

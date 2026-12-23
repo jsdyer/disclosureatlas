@@ -97,6 +97,16 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert 'a=6158355&b=6158731' in page.get_by_role(
                     'link', name='Compare Toronto City and Pearson').get_attribute('href')
+                page.get_by_role("link", name="Compare documents").click()
+                assert "April 27 revision" in page.locator(":target").inner_text()
+                assert "PDF pages 1, 7" in page.locator(":target").inner_text()
+                page.goto(url+"records/#q=A-2023-02381")
+                page.get_by_role("link", name="Can you still get an old ATIP release?").click()
+                page.get_by_role("link", name="Compare documents").click()
+                assert "Appendix A" in page.locator(":target").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#comparison .footref").last.click()
+                assert "A-2023-02381" in page.locator(":target").inner_text()
                 assert not errors, errors
                 nojs = browser.new_context(java_script_enabled=False)
                 native = nojs.new_page()
@@ -107,6 +117,9 @@ def main():
                 assert native.locator("#src-recommendation a").get_attribute("href").startswith("https://eur-lex.europa.eu/")
                 native.get_by_role("link",name="Sources",exact=True).click()
                 assert native.get_by_role("link",name="Download the casefiles and citations as JSON").is_visible()
+                native.goto(url+"records/atip-retention/#comparison")
+                assert native.locator(":target .footref").count()==2
+                native.locator("#comparison").screenshot(path=str(screenshots/"comparison.png"))
                 browser.close()
         finally:
             server.shutdown()

@@ -145,6 +145,13 @@ header{background:var(--paper);border-top:4px solid var(--dark)}
 
 .bar .feature {margin:1.55rem 0 1rem}
 .bar {border-top:2px solid var(--dark);padding-top:.55rem}
+#comparison{margin-bottom:2rem;scroll-margin-top:1rem}
+#comparison h2{margin-bottom:1rem}
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.comparison>div{display:flex;flex-direction:column;align-items:start;padding:1.1rem 1.25rem;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--dark);overflow-wrap:anywhere}
+.comparison>div+div{border-top-color:#c38737}
+.comparison p{margin:.55rem 0 .65rem}
+.comparison .footref{margin-top:auto}
 @media(max-width:470px){
   .bar .feature {margin:1.38rem 0 .86rem}
   .hero {padding:.9rem 0}

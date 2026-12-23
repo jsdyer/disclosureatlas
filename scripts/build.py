@@ -46,7 +46,14 @@ def validate(edition):
         page_counts = {s["id"]: s.get("pageCount", 0) for s in sources}
         if not case["timeline"] or not all(event["date"] and event["title"] for event in case["timeline"]):
             raise ValueError("The timeline needs dated events")
-        for entry in [*case["timeline"], *(case[key] for key, _ in INFORMATION)]:
+        sides = []
+        if "comparison" in case:
+            comparison = case["comparison"]
+            sides = comparison.get("sides")
+            if (not comparison.get("title", "").strip() or not isinstance(sides, list)
+                    or len(sides) != 2 or any(not side.get("title", "").strip() for side in sides)):
+                raise ValueError("A comparison needs a heading and two labelled sides")
+        for entry in [*case["timeline"], *sides, *(case[key] for key, _ in INFORMATION)]:
             if entry["source"] not in keys or not entry["text"].strip():
                 raise ValueError("Every statement needs a source from the casefile")
             if "pages" in entry:
@@ -101,6 +108,9 @@ def listing(cases, prefix, spotlight=""):
         text = " ".join([c["title"], c["question"], c["kind"], c["region"], c["period"], c["summary"],
                          *(s["publisher"] + " " + s["date"] + " " + s["title"] for s in c["sources"]),
                          *(e["title"] + " " + e["date"] + " " + e["text"] for e in c["timeline"]), *(c[key]["text"] for key, _ in INFORMATION)])
+        if comparison := c.get("comparison"):
+            text += " " + comparison["title"] + " " + " ".join(
+                side["title"] + " " + side["text"] for side in comparison["sides"])
         url = prefix + c["slug"] + "/"
         evidence = [(s["title"] + " · " + s["publisher"] + " · " + s["date"], "#src-" + s["id"], "") for s in c["sources"]]
         evidence.extend((e["title"] + " · " + e["date"], f"#event-{i}", e["text"]) for i, e in enumerate(c["timeline"], 1))
@@ -120,6 +130,18 @@ def source_group(case):
     return f'<section class="section sources-group" id="{case["slug"]}"><h2>{anchor("../" + case["slug"] + "/", case["title"])}</h2><ul class="docs">{items}</ul></section>'
 
 
+def compare_documents(case):
+    comparison = case.get("comparison")
+    if not comparison:
+        return ""
+    columns = "".join(
+        f'<div><h3>{escape(side["title"])}</h3><p>{escape(side["text"])}</p>{citation(case, side)}</div>'
+        for side in comparison["sides"])
+    return (f'<section id="comparison" aria-labelledby="comparison-title">'
+            f'<h2 id="comparison-title">{escape(comparison["title"])}</h2>'
+            f'<div class="comparison">{columns}</div></section>')
+
+
 def case_body(c, by_id):
     events = "".join(f'<li id="event-{i}"><span class="meta">{escape(e["date"])}</span><h3>{escape(e["title"])}</h3>'
                      f'<p>{escape(e["text"])}</p>{citation(c, e)}</li>' for i, e in enumerate(c["timeline"], 1))
@@ -128,10 +150,13 @@ def case_body(c, by_id):
     related = "".join(f'<li>{anchor("../" + slug + "/", by_id[slug]["title"])}</li>' for slug in c["related"])
     link = c.get("connection")
     connection = f'<p class="explainer">{escape(link["text"])} {anchor(link["url"], link["title"])}</p>' if link else ''
+    comparison = compare_documents(c)
+    compare_link = anchor("#comparison", "Compare documents") if comparison else ""
     return f'''<p class="crumb">{anchor("../", "← All casefiles")}</p>
     <article><div class="intro"><p class="eyebrow">{escape(c["kind"])} · {escape(c["region"])} · {escape(c["period"])}</p>
     <h1>{escape(c["title"])}</h1><p class="lede">{escape(c["summary"])}</p>
-    <nav class="jumps" aria-label="In this casefile"><a href="#timeline">Timeline</a><a href="#findings">Findings and outcome</a><a href="#sources">Source documents</a></nav></div>
+    <nav class="jumps" aria-label="In this casefile">{compare_link}<a href="#timeline">Timeline</a><a href="#findings">Findings and outcome</a><a href="#sources">Source documents</a></nav></div>
+    {comparison}
     <div class="bodygrid"><section id="timeline"><h2>Timeline</h2><ol class="timeline">{events}</ol></section><div class="outcomes" id="findings">{answer}</div></div>
     <section class="section" id="sources"><h2>Source documents</h2>{docs(c)}</section>
     <section class="section"><h2>Follow another record</h2><ul class="related">{related}</ul>{connection}</section></article>'''

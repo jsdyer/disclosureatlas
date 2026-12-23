@@ -124,7 +124,7 @@
         {
           "date": "26 April 2026",
           "title": "The reply covers a third station",
-          "text": "Staff included Billy Bishop airport and went back to January. They reported no quality-control incidents at the three stations. The same email suggested comparing nearby observations and reviewing Polymarket activity.",
+          "text": "Staff included Billy Bishop airport and went back to January. They reported no quality-control incidents at the three stations. The same email suggested looking at Polymarket bets and station images for signs of possible interference.",
           "source": "emails",
           "pages": [
             14
@@ -133,17 +133,18 @@
         {
           "date": "27 April 2026",
           "title": "The Toronto response",
-          "text": "The proposed response to the Star described automatic checks in real time and daily manual reviews. It reported no temperature abnormalities in the three-station review beginning January 1.",
+          "text": "The proposed answer described checks for sudden changes or persistent readings. It reported no temperature abnormalities in the three-station review. The changes to the draft do not explain which other checks staff might have used.",
           "source": "emails",
           "pages": [
-            5,
+            1,
+            4,
             7
           ]
         },
         {
           "date": "29 April 2026",
           "title": "A separate question about Canada",
-          "text": "La Presse asked about safeguards across Canada. In wording approved internally, ECCC said it had no indication that tampering explained the anomalies detected to date.",
+          "text": "In an internally approved response to La Presse, ECCC said it had no indication of tampering behind the anomalies detected to date. It described cameras at some sites as a way to validate observations.",
           "source": "emails",
           "pages": [
             11,
@@ -165,28 +166,180 @@
         ]
       },
       "outcome": {
-        "text": "ECCC’s proposed answers to two newspapers described automated checks and daily manual reviews. The staff email went further, suggesting checks against station images, longer records and market activity.",
+        "text": "Staff also proposed refining existing checks, comparing neighbouring stations over longer periods, looking at which observations weather models accepted or rejected and using AI to flag unusual readings. These ideas appeared alongside the betting and image checks.",
         "source": "emails",
         "pages": [
-          7,
-          13,
           14
         ]
       },
       "limits": {
-        "text": "These emails provide no evidence of tampering in Toronto. They do not show that staff examined bets or adopted the proposed checks. The file contains no station-by-station log from which to reproduce the review.",
+        "text": "The emails show no evidence of tampering in Toronto. They leave open whether staff ever reviewed bets, whether a bet triggered a station check and which suggestions, if any, became routine.",
         "source": "emails",
         "pages": [
           14
         ]
       },
       "related": [
-        "canada-nato-interviews"
+        "canada-nato-interviews",
+        "atip-retention"
       ],
       "connection": {
         "title": "Compare Toronto City and Pearson in Weather Archive",
         "url": "https://coolcode.ca/weatherarchive/?a=6158355&b=6158731&from=2026-04-01&through=2026-04-26&metric=MAX_TEMPERATURE#results",
         "text": "For a separate comparison, explore daily highs at two of the stations from April 1 to 26. Daily readings cannot reproduce the short checks described in the emails."
+      },
+      "comparison": {
+        "title": "How the draft answer changed",
+        "sides": [
+          {
+            "title": "Earlier draft",
+            "text": "The draft described comparisons with nearby stations and expected temperatures. It said ECCC had seen no temperature anomalies at any of its Toronto stations.",
+            "source": "emails",
+            "pages": [
+              4
+            ]
+          },
+          {
+            "title": "April 27 revision",
+            "text": "An editor struck both statements. The revised answer named Toronto City, Billy Bishop and Pearson, limited the review to readings since January 1, and described automatic checks and daily manual reviews.",
+            "source": "emails",
+            "pages": [
+              1,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "atip-retention",
+      "title": "Can you still get an old ATIP release?",
+      "question": "A 2023 request covered 22 institutions. What did its four pages say about keeping copies?",
+      "region": "Canada",
+      "kind": "Access release",
+      "period": "May 2022–December 2026",
+      "summary": "In December 2026, a four-page release from August 2023 was still available from Library and Archives Canada. The original request offers a useful test of what a public listing can tell you about an old file.",
+      "sources": [
+        {
+          "id": "register",
+          "title": "A-2023-02381 in the federal access register",
+          "publisher": "Library and Archives Canada",
+          "date": "August 2023",
+          "url": "https://search.open.canada.ca/ati/record/lac-bac,2023,8,A-2023-02381"
+        },
+        {
+          "id": "authority",
+          "title": "Disposition Authorization 2022/001",
+          "publisher": "Request a copy from Library and Archives Canada · A-2023-02381 · 4 pages",
+          "date": "15 May 2022",
+          "url": "https://open.canada.ca/en/search/ati/reference/16c1824700a0e0cf740f660563830cab",
+          "pageCount": 4
+        },
+        {
+          "id": "summaries",
+          "title": "Key actions on access to information",
+          "publisher": "Treasury Board of Canada Secretariat",
+          "date": "Updated 23 March 2026",
+          "url": "https://www.canada.ca/en/treasury-board-secretariat/services/access-information-privacy/modernizing-access-information/the-review-process/key-actions-access-information.html"
+        },
+        {
+          "id": "faq",
+          "title": "Who sets records retention periods?",
+          "publisher": "Library and Archives Canada",
+          "date": "Updated 19 January 2026",
+          "url": "https://www.canada.ca/en/library-archives/services/government/information-disposition/records/frequently-asked-questions.html"
+        },
+        {
+          "id": "letter",
+          "title": "Access to Information Manual · Sample reply to an informal request",
+          "publisher": "Treasury Board of Canada Secretariat",
+          "date": "Updated 13 July 2026",
+          "url": "https://www.canada.ca/en/treasury-board-secretariat/services/access-information-privacy/access-information/access-information-manual.html#appA-10"
+        },
+        {
+          "id": "copies",
+          "title": "Access to Information Manual · Section 17.5",
+          "publisher": "Treasury Board of Canada Secretariat",
+          "date": "Updated 13 July 2026",
+          "url": "https://www.canada.ca/en/treasury-board-secretariat/services/access-information-privacy/access-information/access-information-manual.html#cha17-5"
+        }
+      ],
+      "comparison": {
+        "title": "What did “All disclosed” cover?",
+        "sides": [
+          {
+            "title": "The public summary",
+            "text": "The requester asked for the authorities covering copies of access requests at 21 federal institutions, plus Library and Archives Canada (LAC) itself. The register lists four pages and an outcome of “All disclosed.”",
+            "source": "register"
+          },
+          {
+            "title": "The four pages",
+            "text": "The PDF contains one authorization for records under LAC’s control. Page 1 refers to Appendix A. Page 4 names it as the Disposition Framework, but the four pages contain no text from the appendix.",
+            "source": "authority",
+            "pages": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "date": "15 May 2022",
+          "title": "LAC signs its own authorization",
+          "text": "The preamble describes what can happen to records when the retention periods set by LAC end. Section B.3 calls for the transfer of archival records. Section F.1 permits LAC to dispose of records that have no archival value, subject to the other conditions.",
+          "source": "authority",
+          "pages": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "date": "June 2022",
+          "title": "Older summaries stay online",
+          "text": "The federal portal stopped routinely removing completed request summaries after two years. A summary tells you what someone asked for and how the institution recorded the result.",
+          "source": "summaries"
+        },
+        {
+          "date": "August 2023",
+          "title": "A four-page entry appears in the register",
+          "text": "Request A-2023-02381 concerned the retention and disposal of copies of access requests. The month in the register records completion of the request.",
+          "source": "register"
+        },
+        {
+          "date": "December 2026",
+          "title": "A copy more than three years later",
+          "text": "CoolCode reviewed the four-page release. It matches the register’s page count. The file gives no history of how often others requested it or when LAC last processed it.",
+          "source": "authority",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "finding": {
+        "text": "Each institution sets its own retention periods. A disposition authorization gives permission to deal with records once those periods end. The date on the authorization cannot tell you when a particular file will disappear.",
+        "source": "faq"
+      },
+      "outcome": {
+        "text": "Treasury Board’s sample reply describes a typical period of two years from the last request or processing of a response package. Either event can come long after the completion date you see in the register.",
+        "source": "letter"
+      },
+      "limits": {
+        "text": "The four pages leave LAC’s specific retention schedule and the other institutions’ arrangements unresolved. If an old package is unavailable, ask the ATIP office whether it can retrieve the underlying records. A new formal request may be needed.",
+        "source": "copies"
+      },
+      "related": [
+        "toronto-weather-stations",
+        "canada-nato-interviews"
+      ],
+      "connection": {
+        "title": "Open A-2023-02381 in ATIP Records Explorer",
+        "url": "https://coolcode.ca/atip/#q=A-2023-02381&institution=lac-bac&year=2023&record=lac-bac%2C2023%2C8%2CA-2023-02381",
+        "text": "Compare the bilingual summary, the page count and the institution before requesting a copy."
       }
     },
     {
